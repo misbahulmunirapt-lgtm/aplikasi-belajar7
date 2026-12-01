@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar SKI | Kelas 7 - Khulafaurrasyidin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .islamic-pattern {
+            background-color: #065f46;
+            background-image: radial-gradient(#047857 1px, transparent 1px), radial-gradient(#047857 1px, #065f46 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-mosque text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl text-slate-800 leading-tight tracking-tight">Ruang Belajar <span class="text-emerald-600">SKI</span></h1>
+                    <p class="text-[11px] font-medium text-slate-500 hidden sm:block">Sejarah Kebudayaan Islam • Kelas VII MTs/SMP</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Materi
+                </button>
+                <button onclick="switchTab('contoh')" id="nav-contoh" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb"></i> Contoh Soal
+                </button>
+                <button onclick="switchTab('evaluasi')" id="nav-evaluasi" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i> Latihan & Evaluasi
+                </button>
+            </nav>
+
+            <!-- Student Profile Badge -->
+            <button onclick="openNameModal()" class="flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+                <i class="fa-solid fa-user-graduate text-emerald-600"></i>
+                <span id="header-student-name" class="max-w-[100px] sm:max-w-[140px] truncate">Siswa Kelas 7</span>
+                <i class="fa-solid fa-pen text-[10px] text-emerald-600"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] grid grid-cols-4 h-16">
+        <button onclick="switchTab('beranda')" id="mob-beranda" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500">
+            <i class="fa-solid fa-house text-base"></i>
+            <span>Beranda</span>
+        </button>
+        <button onclick="switchTab('materi')" id="mob-materi" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500">
+            <i class="fa-solid fa-book-open text-base"></i>
+            <span>Materi</span>
+        </button>
+        <button onclick="switchTab('contoh')" id="mob-contoh" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500">
+            <i class="fa-solid fa-lightbulb text-base"></i>
+            <span>Contoh</span>
+        </button>
+        <button onclick="switchTab('evaluasi')" id="mob-evaluasi" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-slate-500">
+            <i class="fa-solid fa-pen-to-square text-base"></i>
+            <span>Evaluasi</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== TAB 1: BERANDA & PROGRES ==================== -->
+        <section id="tab-beranda" class="tab-content fade-in space-y-6">
+            <!-- Hero Banner -->
+            <div class="islamic-pattern rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-star"></i> Bab III • Semester Genap
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Sejarah Perkembangan Islam pada Masa Khulafaurrasyidin
+                    </h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+                        Assalamu'alaikum, <strong id="hero-student-name" class="text-white underline decoration-amber-400">Siswa Kelas 7</strong>! Mari pelajari kisah keteladanan, biografi, dan prestasi gemilang empat sahabat utama penerus perjuangan Rasulullah saw. secara mandiri.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('materi')" class="bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-book-open"></i> Mulai Belajar Materi
+                        </button>
+                        <button onclick="switchTab('evaluasi')" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-5 py-3 rounded-xl transition flex items-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-play"></i> Latihan Soal Sekarang
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative Icon -->
+                <i class="fa-solid fa-kaaba text-white/10 text-[160px] sm:text-[220px] absolute -right-6 -bottom-8 pointer-events-none"></i>
+            </div>
+
+            <!-- Learning Progress Cards -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-emerald-600"></i> Progres Belajarmu (Tersimpan di Perangkat)
+                    </h3>
+                    <button onclick="confirmResetProgress()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Progres
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Card 1: Materi Selesai -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Materi Dipelajari</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-materi-count" class="text-3xl font-extrabold text-slate-800">0</span>
+                                <span class="text-sm font-semibold text-slate-400">/ 6 Bab</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+                                <div id="stat-materi-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Nilai Tertinggi -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Nilai Tertinggi</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-best-score" class="text-3xl font-extrabold text-slate-800">-</span>
+                                <span class="text-xs font-semibold text-slate-400">Poin</span>
+                            </div>
+                            <p id="stat-best-label" class="text-xs text-slate-500 mt-2">Belum ada riwayat evaluasi</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Latihan Diselesaikan -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Sesi Evaluasi</span>
+                            <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-quiz-count" class="text-3xl font-extrabold text-slate-800">0</span>
+                                <span class="text-xs font-semibold text-slate-400">Kali</span>
+                            </div>
+                            <p id="stat-avg-score" class="text-xs text-slate-500 mt-2">Rata-rata nilai: -</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Bank Soal Salah -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Perlu Diulang</span>
+                            <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-baseline gap-2">
+                                <span id="stat-wrong-count" class="text-3xl font-extrabold text-slate-800">0</span>
+                                <span class="text-xs font-semibold text-slate-400">Soal</span>
+                            </div>
+                            <button onclick="startWrongQuestionsQuiz()" id="btn-home-retry" class="mt-2 text-xs font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                                <span>Latih soal yang salah</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capaian & Tujuan Pembelajaran + Riwayat -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Capaian Pembelajaran -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-emerald-600"></i> Peta Konsep & Tujuan Pembelajaran
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Memahami prestasi <strong>Khulafaurrasyidin</strong> sebagai inspirasi dalam menerapkan sikap saling menghargai dan menghormati perbedaan pendapat di kehidupan masa kini dan masa depan (Kurikulum Berbasis Cinta: Cinta Allah & Rasul, Cinta Ilmu, Cinta Lingkungan, dan Cinta Tanah Air).
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Sejarah Khulafaurrasyidin</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Pengertian, latar belakang, dan sistem pemilihan khalifah.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Biografi 4 Khalifah</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Abu Bakar, Umar bin Khattab, Utsman bin Affan, Ali bin Abi Thalib.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Prestasi & Peradaban</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Kodifikasi Al-Qur'an, Baitul Mal, Kalender Hijriyah, Armada Laut, Ilmu Nahwu.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-purple-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Ibrah & Gaya Kepemimpinan</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">Tegas, ramah, teguh pendirian, lemah lembut, dan adil.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Riwayat Evaluasi Terakhir -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Riwayat Nilai Terakhir
+                    </h3>
+                    <div id="history-list" class="flex-1 space-y-3 overflow-y-auto max-h-[260px] pr-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: MATERI BELAJAR ==================== -->
+        <section id="tab-materi" class="tab-content hidden fade-in">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Sidebar Menu Materi -->
+                <aside class="lg:w-72 shrink-0">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm sticky top-20">
+                        <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider px-2 mb-3">Daftar Topik Materi</h3>
+                        <div id="materi-nav-list" class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Area Konten Materi -->
+                <div class="flex-1 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+                    <div id="materi-content-area">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP ==================== -->
+        <section id="tab-contoh" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Belajar Pola Pikir</span>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mt-1">Contoh Soal & Pembahasan Bertahap</h2>
+                        <p class="text-sm text-slate-600 mt-1">Pelajari cara menganalisis soal SKI langkah demi langkah sebelum memulai evaluasi mandiri.</p>
+                    </div>
+                    <button onclick="revealAllSteps()" class="self-start sm:self-center px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs rounded-xl border border-emerald-200 transition">
+                        <i class="fa-solid fa-eye"></i> Tampilkan Semua Langkah
+                    </button>
+                </div>
+            </div>
+
+            <div id="contoh-soal-container" class="space-y-5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: LATIHAN & EVALUASI ==================== -->
+        <section id="tab-evaluasi" class="tab-content hidden fade-in">
+            
+            <!-- VIEW A: PENGATURAN KUIS -->
+            <div id="quiz-setup-view" class="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl shadow-inner">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">Uji Kompetensi Mandiri</h2>
+                    <p class="text-sm text-slate-600">Soal dan urutan pilihan jawaban (A, B, C, D) diacak otomatis setiap sesi dari bank soal (35 soal).</p>
+                </div>
+
+                <!-- Pilihan Jumlah Soal -->
+                <div class="space-y-3">
+                    <label class="block text-sm font-bold text-slate-700">1. Pilih Jumlah Soal Evaluasi:</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectQuestionCount(10)" id="opt-count-10" class="count-opt-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-extrabold text-center transition">
+                            <span class="block text-2xl">10</span>
+                            <span class="text-xs font-semibold">Soal Cepat</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(20)" id="opt-count-20" class="count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-center transition">
+                            <span class="block text-2xl">20</span>
+                            <span class="text-xs font-semibold">Soal Standar</span>
+                        </button>
+                        <button type="button" onclick="selectQuestionCount(30)" id="opt-count-30" class="count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-center transition">
+                            <span class="block text-2xl">30</span>
+                            <span class="text-xs font-semibold">Soal Lengkap</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode Latihan -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-shuffle text-emerald-600"></i> <span>Soal & opsi jawaban diacak setiap kali mulai.</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check-double text-emerald-600"></i> <span>Koreksi otomatis & perhitungan nilai skala 100.</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-book-open-reader text-emerald-600"></i> <span>Dilengkapi pembahasan lengkap setelah selesai.</span></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3 pt-2">
+                    <button onclick="startNewQuiz()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-base">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Evaluasi
+                    </button>
+
+                    <button id="btn-setup-retry-wrong" onclick="startWrongQuestionsQuiz()" class="w-full py-3.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-2xl transition flex items-center justify-center gap-2 text-sm hidden">
+                        <i class="fa-solid fa-rotate-right"></i> Ulangi Soal yang Pernah Salah (<span id="setup-wrong-badge">0</span> Soal)
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW B: PENGERJAAN KUIS -->
+            <div id="quiz-active-view" class="hidden max-w-4xl mx-auto space-y-5">
+                <!-- Top Bar Progress -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-mode-badge" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Evaluasi Mandiri</span>
+                        <span class="text-sm font-bold text-slate-700">Soal <span id="quiz-current-num">1</span> dari <span id="quiz-total-num">10</span></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock"></i> <span id="quiz-timer">00:00</span></span>
+                        <button onclick="confirmFinishQuiz()" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition">
+                            Selesai & Nilai
+                        </button>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <span id="quiz-topic-tag" class="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold mb-3">Topik</span>
+                        <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                            Pertanyaan akan muncul di sini...
+                        </h3>
+                    </div>
+
+                    <!-- Options List -->
+                    <div id="quiz-options-list" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+
+                    <!-- Bottom Nav Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm flex items-center gap-2 disabled:opacity-40">
+                            <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2">
+                            Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Navigator Pills -->
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-bold text-slate-500 mb-3">Navigasi Nomor Soal:</p>
+                    <div id="quiz-nav-grid" class="flex flex-wrap gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW C: HASIL & PEMBAHASAN -->
+            <div id="quiz-result-view" class="hidden max-w-4xl mx-auto space-y-6">
+                <!-- Score Summary Card -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-5">
+                    <span id="result-predicate-badge" class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">
+                        Mumtaz (Sangat Baik)
+                    </span>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-500">Nilai Akhir Evaluasi Kamu</p>
+                        <div id="result-score-value" class="text-5xl sm:text-6xl font-extrabold text-emerald-600 my-1">100</div>
+                        <p id="result-feedback-text" class="text-sm text-slate-600 max-w-md mx-auto">Alhamdulillah! Pemahamanmu tentang Khulafaurrasyidin sangat luar biasa.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <span class="block text-xs font-semibold text-emerald-700">Benar</span>
+                            <span id="result-correct-count" class="text-xl font-extrabold text-emerald-800">0</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                            <span class="block text-xs font-semibold text-rose-700">Salah</span>
+                            <span id="result-wrong-count" class="text-xl font-extrabold text-rose-800">0</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="block text-xs font-semibold text-slate-600">Waktu</span>
+                            <span id="result-time-taken" class="text-xl font-extrabold text-slate-800">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons after Quiz -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                        <button id="btn-result-retry-wrong" onclick="retryCurrentSessionWrong()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-md transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-rotate-right"></i> Ulangi Soal yang Salah (<span id="result-retry-count">0</span>)
+                        </button>
+                        <button onclick="resetQuizToSetup()" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-plus"></i> Latihan Sesi Baru
+                        </button>
+                        <button onclick="switchTab('beranda')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition text-sm">
+                            Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pembahasan Lengkap -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-emerald-600"></i> Pembahasan Lengkap Jawaban
+                        </h3>
+                        <div class="flex gap-2">
+                            <button onclick="filterReview('all')" id="rev-filter-all" class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white">Semua</button>
+                            <button onclick="filterReview('wrong')" id="rev-filter-wrong" class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Yang Salah Saja</button>
+                        </div>
+                    </div>
+
+                    <div id="review-list-container" class="space-y-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p class="font-semibold text-slate-700">Ruang Belajar SKI • Kelas VII MTs/SMP</p>
+            <p>Materi: Bab III Sejarah Perkembangan Islam pada Masa Khulafaurrasyidin</p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal (For Name Input & Confirmations - Zero alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 id="modal-title" class="text-lg font-extrabold text-slate-800">Judul Modal</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="text-sm text-slate-600">
+                <!-- Dynamic content -->
+            </div>
+            <div id="modal-footer" class="flex justify-end gap-2 pt-2">
+                <!-- Dynamic buttons -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 fade-in">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Tersimpan!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ==========================================
+        // 1. DATA MATERI LENGKAP (SESUAI MODUL PDF)
+        // ==========================================
+        const MATERI_DATA = [
+            {
+                id: "bab1",
+                shortTitle: "1. Sejarah Khulafaurrasyidin",
+                icon: "fa-landmark",
+                title: "A. Sejarah & Pengertian Khulafaurrasyidin",
+                subtitle: "Estafet kepemimpinan umat Islam setelah wafatnya Rasulullah saw.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <p class="font-arabic text-xl sm:text-2xl text-right text-emerald-900 leading-loose mb-2" dir="rtl">
+                                الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا
+                            </p>
+                            <p class="text-xs sm:text-sm italic text-emerald-800">
+                                "Pada hari ini telah Aku sempurnakan agamamu untukmu, dan telah Aku ridai Islam sebagai agamamu." (QS. Al-Maidah [5]: 3 — Wahyu terakhir saat Haji Wada' di Padang Arafah).
+                            </p>
+                        </div>
+
+                        <p>
+                            Setelah peristiwa <strong>Fathu Makkah</strong> dan pelaksanaan <strong>Haji Wada'</strong>, Rasulullah saw. kembali ke Madinah dan wafat pada hari Senin, <strong>12 Rabiul Awal tahun 11 H / 8 Juni 632 M</strong> pada usia 63 tahun. Sepeninggal beliau, kepemimpinan umat Islam dilanjutkan oleh <strong>Khulafaurrasyidin</strong>.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-language text-emerald-600 mr-1"></i> Arti Bahasa</h4>
+                                <p class="text-sm"><strong>Khulafa</strong> (jamak dari <em>khalifah</em>) artinya <strong>pengganti</strong>. <strong>Ar-Rasyidin</strong> artinya <strong>orang-orang yang mendapat petunjuk</strong>.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-book text-emerald-600 mr-1"></i> Arti Istilah</h4>
+                                <p class="text-sm">Para pemimpin pengganti Rasulullah saw. sebagai kepala negara/pemerintahan dan pemimpin umat Islam yang adil, bijaksana, serta mendapat petunjuk Allah Swt.</p>
+                            </div>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800 pt-2">Empat Khalifah & Masa Pemerintahan (± 30 Tahun)</h4>
+                        <p>Keempat khalifah dipilih bukan berdasarkan keturunan (monarki), melainkan melalui musyawarah dan kesepakatan umat Islam:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse rounded-xl overflow-hidden text-sm">
+                                <thead>
+                                    <tr class="bg-emerald-700 text-white">
+                                        <th class="p-3">No</th>
+                                        <th class="p-3">Nama Khalifah</th>
+                                        <th class="p-3">Gelar Terkenal</th>
+                                        <th class="p-3">Masa Jabatan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-slate-50">
+                                    <tr>
+                                        <td class="p-3 font-bold">1</td>
+                                        <td class="p-3 font-semibold">Abu Bakar As-Sidiq</td>
+                                        <td class="p-3">As-Sidiq, 'Atiq</td>
+                                        <td class="p-3">11–13 H / 632–634 M (2 tahun)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">2</td>
+                                        <td class="p-3 font-semibold">Umar bin Khattab</td>
+                                        <td class="p-3">Al-Faruq, Singa Padang Pasir</td>
+                                        <td class="p-3">13–23 H / 634–644 M (10 tahun)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">3</td>
+                                        <td class="p-3 font-semibold">Utsman bin Affan</td>
+                                        <td class="p-3">Dzun Nurain, Ghaniyyun Syakir</td>
+                                        <td class="p-3">23–35 H / 644–656 M (12 tahun)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold">4</td>
+                                        <td class="p-3 font-semibold">Ali bin Abi Thalib</td>
+                                        <td class="p-3">Karamallahu Wajhah, Babul Ilmi</td>
+                                        <td class="p-3">35–40 H / 656–661 M (6 tahun)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "bab2",
+                shortTitle: "2. Abu Bakar As-Sidiq",
+                icon: "fa-shield-halved",
+                title: "B. Khalifah Abu Bakar As-Sidiq (11–13 H / 632–634 M)",
+                subtitle: "Penyelamat akidah umat, penumpas kaum murtad, dan pemrakarsa kodifikasi Al-Qur'an.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                            <h4 class="font-bold text-amber-900 mb-1">Biografi Singkat</h4>
+                            <p class="text-sm text-amber-900/90">
+                                Nama asli sebelum Islam adalah <strong>Abdul Ka'bah</strong>, lalu diubah Nabi menjadi <strong>Abdullah bin Utsman</strong> (suku Quraisy Bani Taim). Ayahnya bernama Abu Quhafah dan ibunya Ummu al-Khair Salma. Beliau merupakan orang dewasa pertama yang masuk Islam (<em>Assabiqunal Awwalun</em>) dan mendapat gelar <strong>As-Sidiq</strong> (yang membenarkan) karena langsung mempercayai peristiwa <strong>Isra' Mi'raj</strong>.
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800">1. Proses Pengangkatan (Musyawarah Tsaqifah Bani Sa'idah)</h4>
+                        <p>
+                            Setelah Nabi wafat, kaum <strong>Anshar</strong> mengusulkan <em>Sa'ad bin Ubadah</em>, sedangkan kaum <strong>Muhajirin</strong> mengusulkan <em>Abu Bakar As-Sidiq</em>. Melalui musyawarah yang ditengahi oleh Umar bin Khattab, disepakati bahwa Abu Bakar menjadi khalifah pertama karena beliau menemani Nabi hijrah di Gua Tsur dan ditunjuk menggantikan Nabi menjadi imam salat saat beliau sakit.
+                        </p>
+
+                        <h4 class="font-bold text-lg text-slate-800">2. Prestasi Besar Khalifah Abu Bakar As-Sidiq</h4>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700">a. Menjaga Kemurnian Islam (Perang Riddah)</h5>
+                                <p class="text-sm mt-1">
+                                    Banyak suku Arab murtad, enggan membayar zakat, dan muncul <strong>4 nabi palsu</strong> yang berusaha menghancurkan Islam:
+                                </p>
+                                <ul class="list-disc list-inside text-sm mt-2 space-y-1 text-slate-600">
+                                    <li><strong>Aswad Al-Ansi</strong> di Yaman (ditumpas Zubair bin Awwam).</li>
+                                    <li><strong>Tulaihah bin Khuwailid Al-Asadi</strong> di sumur Buzakhah (ditumpas Khalid bin Walid).</li>
+                                    <li><strong>Malik bin Nuwairah</strong> pemimpin Bani Yarbu' dan Bani Tamim.</li>
+                                    <li><strong>Musailamah Al-Kadzab</strong> di Yamamah dengan 40.000 pasukan (ditumpas Khalid bin Walid dalam <strong>Perang Yamamah</strong>).</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700">b. Kodifikasi (Pengumpulan) Al-Qur'an</h5>
+                                <p class="text-sm mt-1">
+                                    Akibat Perang Yamamah, banyak sahabat penghafal Al-Qur'an (<em>Huffazh</em>) yang gugur. Atas usul <strong>Umar bin Khattab</strong>, Khalifah Abu Bakar menugaskan <strong>Zaid bin Tsabit</strong> mengumpulkan ayat-ayat Al-Qur'an yang tertulis di pelepah kurma, batu, dan tulang ke dalam satu lembaran (<em>suhuf</em>). Setelah Abu Bakar wafat, naskah ini disimpan oleh <strong>Hafsah binti Umar</strong>.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700">c. Perluasan Wilayah Dakwah Islam</h5>
+                                <p class="text-sm mt-1">
+                                    Mengirim pasukan ke Persia (dipimpin <strong>Khalid bin Walid</strong> & Musanna bin Harisah) dan ke wilayah Romawi Timur/Suriah melalui 4 panglima: <strong>Amr bin Ash</strong> (Palestina), <strong>Abu Ubaidah bin Jarrah</strong> (Hims), <strong>Yazid bin Abu Sufyan</strong> (Damaskus), dan <strong>Syurahbil bin Hasanah</strong> (Yordania), yang berpuncak pada kemenangan di <strong>Perang Yarmuk</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-800 text-white text-sm">
+                            <strong>Gaya Kepemimpinan:</strong> Lemah lembut (low profile) dalam keseharian, namun sangat tegas, berani, dan teguh pendirian dalam membela kebenaran agama dan negara.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "bab3",
+                shortTitle: "3. Umar bin Khattab",
+                icon: "fa-scale-balanced",
+                title: "C. Khalifah Umar bin Khattab (13–23 H / 634–644 M)",
+                subtitle: "Peletak dasar administrasi negara modern, keadilan sosial, dan perluasan Islam.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                            <h4 class="font-bold text-emerald-900 mb-1">Biografi Singkat</h4>
+                            <p class="text-sm text-emerald-900/90">
+                                Lahir di Makkah tahun 581 M dari suku Quraisy Bani Adi. Dikenal pemberani dengan julukan <strong>"Singa Padang Pasir"</strong> dan bergelar <strong>"Al-Faruq"</strong> (pembeda antara yang hak dan yang batil). Umar ditunjuk langsung oleh Abu Bakar melalui musyawarah dengan para sahabat senior menjelang wafatnya.
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800">Prestasi Monumental Khalifah Umar bin Khattab</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700 mb-1">1. Perluasan Wilayah (Futuhat al-Islamiyah)</h5>
+                                <p class="text-sm">
+                                    Islam berkembang pesat ke <strong>Suriah</strong> (Damaskus, Yerusalem), <strong>Persia</strong> (Qadisiyah & Mada'in dipimpin Sa'ad bin Abi Waqqash), hingga <strong>Mesir</strong> dan <strong>Afrika Utara</strong> (Barqah & Tripoli dipimpin Amr bin Ash).
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700 mb-1">2. Menata Administrasi & Baitul Mal</h5>
+                                <p class="text-sm">
+                                    Membagi wilayah menjadi <strong>8 provinsi</strong> (Makkah, Madinah, Syiria, Jazirah, Basrah, Kufah, Palestina, Mesir). Mendirikan <strong>Baitul Mal</strong> (kas negara), Dewan Perang, sistem penggajian pegawai/tentara, serta mewajibkan laporan harta pejabat.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700 mb-1">3. Menetapkan Kalender Hijriyah</h5>
+                                <p class="text-sm">
+                                    Menetapkan tahun pertama kalender Islam dimulai sejak peristiwa <strong>Hijrah Nabi Muhammad saw.</strong> dari Makkah ke Madinah sebagai titik balik kemenangan Islam, dengan bulan pertama <strong>Muharram</strong>.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-emerald-700 mb-1">4. Membentuk Dewan Pemilihan Khalifah</h5>
+                                <p class="text-sm">
+                                    Membentuk tim formatur berisi <strong>6 sahabat utama</strong> (Utsman, Ali, Thalhah, Zubair, Abdurrahman bin Auf, dan Sa'ad bin Abi Waqqash) yang diketuai <em>Abdurrahman bin Auf</em> untuk memilih khalifah berikutnya.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-800 text-white text-sm">
+                            <strong>Gaya Kepemimpinan:</strong> Demokratis, adil, sederhana, transparan, dan sangat peduli pada rakyat (sering menyamar berkeliling di malam hari untuk melihat langsung kondisi rakyatnya).
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "bab4",
+                shortTitle: "4. Utsman bin Affan",
+                icon: "fa-book-quran",
+                title: "D. Khalifah Utsman bin Affan (23–35 H / 644–656 M)",
+                subtitle: "Pemimpin dermawan yang membukukan Mushaf Utsmani dan membangun armada laut pertama.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
+                            <h4 class="font-bold text-blue-900 mb-1">Biografi Singkat</h4>
+                            <p class="text-sm text-blue-900/90">
+                                Lahir di Thaif tahun 576 M dari keturunan Bani Umayyah. Saudagar kaya yang sangat dermawan sehingga bergelar <strong>"Ghaniyyun Syakir"</strong> (orang kaya yang banyak bersyukur). Juga bergelar <strong>"Dzun Nurain"</strong> (pemilik dua cahaya) karena menikahi dua putri Rasulullah saw. secara berurutan, yaitu <em>Ruqayyah</em> dan <em>Ummu Kultsum</em>.
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800">Prestasi Besar Khalifah Utsman bin Affan</h4>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-blue-700">1. Kodifikasi & Standarisasi Mushaf Al-Qur'an (Mushaf Utsmani)</h5>
+                                <p class="text-sm mt-1">
+                                    Sahabat <strong>Huzaifah bin Yaman</strong> melaporkan perselisihan perbedaan dialek bacaan Al-Qur'an di wilayah Armenia dan Azerbaijan. Utsman membentuk panitia yang diketuai <strong>Zaid bin Tsabit</strong> (beranggotakan Abdullah bin Zubair dan Abdurrahman bin Haris) untuk menyalin ulang Al-Qur'an berdasarkan dialek Quraisy. Satu mushaf disimpan di Madinah (<strong>Mushaf al-Imam</strong>), sedangkan salinannya dikirim ke Makkah, Suriah, Basrah, dan Kufah.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-blue-700">2. Pembentukan Angkatan Laut Islam Pertama</h5>
+                                <p class="text-sm mt-1">
+                                    Atas usul Gubernur Suriah, <strong>Muawiyah bin Abu Sufyan</strong>, Utsman membentuk armada laut pertama untuk melindungi wilayah pesisir dan kepulauan seperti Afrika, Siprus, hingga Konstantinopel dari serangan armada Romawi.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-blue-700">3. Renovasi & Perluasan Masjid Nabawi</h5>
+                                <p class="text-sm mt-1">
+                                    Merenovasi, memperluas, dan memperindah arsitektur Masjid Nabawi di Madinah untuk menampung jumlah jemaah umat Islam yang semakin bertambah pesat.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-blue-700">4. Perluasan Wilayah Dakwah</h5>
+                                <p class="text-sm mt-1">
+                                    Memperluas wilayah Islam hingga ke <strong>Khurasan</strong> (Said bin Ash & Huzaifah bin Yaman), <strong>Armenia</strong> (Salman bin Rabi'ah), <strong>Ray & Azerbaijan</strong> (Walid bin Uqbah), dan <strong>Afrika Utara/Tunisia</strong> (Abdullah bin Sa'ad bin Abi Sarah).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-800 text-white text-sm">
+                            <strong>Gaya Kepemimpinan:</strong> Berkarakter sejuk, ramah, santun, dermawan, dan sangat penyabar dalam menghadapi berbagai kritik maupun fitnah.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "bab5",
+                shortTitle: "5. Ali bin Abi Thalib",
+                icon: "fa-graduation-cap",
+                title: "E. Khalifah Ali bin Abi Thalib (35–40 H / 656–661 M)",
+                subtitle: "Pintu gerbang ilmu pengetahuan, peletak dasar ilmu Nahwu, dan pemimpin yang tegas.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+                            <h4 class="font-bold text-purple-900 mb-1">Biografi Singkat</h4>
+                            <p class="text-sm text-purple-900/90">
+                                Putra paman Nabi (Abu Thalib) dan Fatimah binti Asad, lahir di Makkah 13 Rajab 23 SH (601 M). Masuk Islam pada usia 9 tahun (golongan anak-anak pertama/<em>Assabiqunal Awwalun</em>), serta menantu Rasulullah saw. (suami Fatimah Az-Zahra). Bergelar <strong>Karamallahu Wajhah</strong>, <strong>Abu Turab</strong>, <strong>Saifullah</strong>, <strong>Asadullah</strong>, dan dijuluki Nabi sebagai <em>"Pintu Kota Ilmu"</em>.
+                            </p>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800">Prestasi Besar Khalifah Ali bin Abi Thalib</h4>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-purple-700">1. Mengembangkan Ilmu Bahasa Arab (Ilmu Nahwu)</h5>
+                                <p class="text-sm mt-1">
+                                    Wilayah Islam yang meluas hingga India membuat banyak Muslim non-Arab kesulitan membaca Al-Qur'an yang saat itu belum memiliki tanda baca (harakat). Ali memerintahkan <strong>Abu Aswad Ad-Du'ali</strong> menyusun pokok-pokok <strong>Ilmu Nahwu</strong> (tata bahasa Arab) agar terhindar dari kesalahan membaca Al-Qur'an dan Hadis.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-purple-700">2. Menempatkan Pejabat Profesional & Amanah</h5>
+                                <p class="text-sm mt-1">
+                                    Mengganti gubernur yang kurang profesional dan tidak menyetorkan pajak dengan tokoh yang jujur dan kompeten, seperti <em>Sahl bin Hanif</em> (Suriah), <em>Utsman bin Hanif</em> (Basrah), <em>Qais bin Sa'ad</em> (Kufah), dan <em>Ubaidah bin Abbas</em> (Yaman).
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-purple-700">3. Membenahi Keuangan Negara (Baitul Mal)</h5>
+                                <p class="text-sm mt-1">
+                                    Menyita harta pejabat yang diperoleh secara tidak sah (korupsi) lalu memasukkannya kembali ke kas <strong>Baitul Mal</strong> untuk kesejahteraan seluruh rakyat.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                                <h5 class="font-bold text-purple-700">4. Membangun Kota Kufah sebagai Pusat Ilmu</h5>
+                                <p class="text-sm mt-1">
+                                    Mengembangkan Kota Kufah (Irak) menjadi pusat pengembangan Ilmu Tafsir, Ilmu Hadis, Ilmu Nahwu, dan berbagai cabang ilmu pengetahuan Islam lainnya.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-800 text-white text-sm">
+                            <strong>Gaya Kepemimpinan:</strong> Disiplin, tegas, adil tanpa memihak, sederhana, dan menjunjung tinggi musyawarah serta kebenaran di atas kepentingan golongan.
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: "bab6",
+                shortTitle: "6. Ibrah & Keteladanan",
+                icon: "fa-heart",
+                title: "F. Ibrah & Meneladani Gaya Kepemimpinan Khulafaurrasyidin",
+                subtitle: "Menerapkan nilai-nilai kepemimpinan Islam dalam kehidupan pelajar masa kini.",
+                content: `
+                    <div class="space-y-5 text-slate-700 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            Meskipun setiap khalifah memiliki karakter kepemimpinan yang khas sesuai tantangan zamannya, seluruh Khulafaurrasyidin membuktikan pengabdian yang tulus demi agama dan kesejahteraan rakyat.
+                        </p>
+
+                        <h4 class="font-bold text-lg text-slate-800">5 Ibrah Utama dari Prestasi Khulafaurrasyidin</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span class="text-sm font-medium">Memiliki <strong>tanggung jawab tinggi</strong> dalam menjaga dan menyebarkan ajaran Islam.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span class="text-sm font-medium">Memiliki <strong>kesetiaan dan kecintaan</strong> mendalam kepada Rasulullah saw. dan sunnahnya.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span class="text-sm font-medium"><strong>Mendahulukan kepentingan agama dan rakyat</strong> di atas kepentingan pribadi.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span class="text-sm font-medium">Berani dan tegas dalam <strong>membela kebenaran</strong> serta keadilan.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-3 sm:col-span-2">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span class="text-sm font-medium"><strong>Amanah dan anti-korupsi</strong>: tidak menyalahgunakan jabatan untuk memperkaya diri sendiri maupun keluarga.</span>
+                            </div>
+                        </div>
+
+                        <h4 class="font-bold text-lg text-slate-800 pt-2">Ringkasan Perbandingan Gaya Kepemimpinan</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                                <h5 class="font-bold text-emerald-800">Abu Bakar As-Sidiq</h5>
+                                <p class="text-xs text-slate-600 mt-1"><strong>Lemah lembut & Tegas:</strong> Mengutamakan pendekatan damai/persuasif terlebih dahulu, tetapi bertindak tegas terhadap pemberontak akidah.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                                <h5 class="font-bold text-emerald-800">Umar bin Khattab</h5>
+                                <p class="text-xs text-slate-600 mt-1"><strong>Demokratis & Adil:</strong> Mendengar aspirasi rakyat, mengawasi langsung kesejahteraan masyarakat, dan memilih pejabat yang amanah.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                                <h5 class="font-bold text-emerald-800">Utsman bin Affan</h5>
+                                <p class="text-xs text-slate-600 mt-1"><strong>Ramah, Sabar & Dermawan:</strong> Menjaga ketenangan suasana masyarakat, santun kepada siapa pun, dan menghindari konflik kekerasan.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                                <h5 class="font-bold text-emerald-800">Ali bin Abi Thalib</h5>
+                                <p class="text-xs text-slate-600 mt-1"><strong>Teguh Pendirian & Cerdas:</strong> Mengutamakan kebenaran, memberantas penyelewengan pejabat, serta memajukan ilmu pengetahuan.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // ==========================================
+        // 2. DATA CONTOH SOAL & PEMBAHASAN BERTAHAP
+        // ==========================================
+        const CONTOH_SOAL_DATA = [
+            {
+                id: 1,
+                topic: "Khalifah Abu Bakar As-Sidiq",
+                question: "Setelah Perang Yamamah melawan pasukan nabi palsu Musailamah Al-Kadzab usai, banyak sahabat penghafal Al-Qur'an yang gugur. Kebijakan strategis apa yang diambil Khalifah Abu Bakar As-Sidiq menyikapi kondisi tersebut?",
+                options: [
+                    "A. Menghentikan seluruh ekspansi dakwah ke luar Jazirah Arab",
+                    "B. Menugaskan Zaid bin Tsabit untuk mengumpulkan dan membukukan ayat-ayat Al-Qur'an",
+                    "C. Mengirimkan salinan Mushaf al-Imam ke lima kota besar Islam",
+                    "D. Memerintahkan Abu Aswad Ad-Du'ali menyusun tanda baca huruf hijaiyah"
+                ],
+                steps: [
+                    {
+                        title: "Langkah 1: Identifikasi Kata Kunci Soal",
+                        text: "Perhatikan kata kunci pada soal: <strong>'Setelah Perang Yamamah'</strong>, <strong>'banyak penghafal Al-Qur'an gugur'</strong>, dan <strong>'Khalifah Abu Bakar As-Sidiq'</strong>."
+                    },
+                    {
+                        title: "Langkah 2: Hubungkan dengan Fakta Sejarah",
+                        text: "Gugurnya ratusan penghafal Al-Qur'an (Huffazh) di Perang Yamamah membuat Umar bin Khattab khawatir Al-Qur'an akan hilang. Umar mengusulkan kodifikasi (pengumpulan) Al-Qur'an, dan Abu Bakar menunjuk sekretaris Nabi, yaitu <strong>Zaid bin Tsabit</strong>, untuk memimpin proyek pengumpulan lembaran Al-Qur'an."
+                    },
+                    {
+                        title: "Langkah 3: Eliminasi Pengecoh & Tentukan Jawaban",
+                        text: "Opsi C adalah kebijakan Utsman bin Affan (standarisasi mushaf), sedangkan Opsi D adalah kebijakan Ali bin Abi Thalib (Ilmu Nahwu). Maka jawaban yang tepat adalah <strong>B. Menugaskan Zaid bin Tsabit untuk mengumpulkan dan membukukan ayat-ayat Al-Qur'an</strong>."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                topic: "Khalifah Umar bin Khattab",
+                question: "Sebelum masa Khalifah Umar bin Khattab, kaum Muslimin belum memiliki sistem penanggalan sendiri. Atas dasar pertimbangan apa Khalifah Umar bin Khattab menetapkan permulaan tahun pertama Kalender Hijriyah?",
+                options: [
+                    "A. Tahun kelahiran Nabi Muhammad saw. (Tahun Gajah)",
+                    "B. Tahun pertama Nabi Muhammad saw. menerima wahyu di Gua Hira",
+                    "C. Peristiwa hijrah Nabi Muhammad saw. dari Makkah ke Madinah",
+                    "D. Peristiwa Fathu Makkah (penaklukan kota Makkah)"
+                ],
+                steps: [
+                    {
+                        title: "Langkah 1: Identifikasi Kata Kunci Soal",
+                        text: "Fokus pertanyaan adalah dasar penetapan <strong>'permulaan tahun pertama Kalender Hijriyah'</strong> oleh <strong>'Umar bin Khattab'</strong>."
+                    },
+                    {
+                        title: "Langkah 2: Analisis Peristiwa Bersejarah",
+                        text: "Saat musyawarah penentuan kalender Islam, ada yang mengusulkan tahun kelahiran Nabi dan tahun turunnya wahyu. Namun Khalifah Umar bin Khattab memilih peristiwa <strong>Hijrah Nabi Muhammad saw. dari Makkah ke Madinah</strong> karena hijrah merupakan titik balik kemenangan Islam serta pemisah antara periode dakwah Makkah dan Madinah."
+                    },
+                    {
+                        title: "Langkah 3: Kesimpulan Jawaban",
+                        text: "Oleh karena itu, kalender Islam dinamakan Kalender Hijriyah dan jawaban yang benar adalah <strong>C. Peristiwa hijrah Nabi Muhammad saw. dari Makkah ke Madinah</strong>."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                topic: "Khalifah Utsman bin Affan",
+                question: "Sahabat Huzaifah bin Yaman melaporkan adanya perselisihan di kalangan tentara Muslim saat menaklukkan Armenia dan Azerbaijan mengenai cara membaca Al-Qur'an. Langkah bijak Khalifah Utsman bin Affan untuk mengatasi hal ini adalah...",
+                options: [
+                    "A. Melarang umat Islam di luar Arab membaca Al-Qur'an",
+                    "B. Membentuk panitia standarisasi penulisan Al-Qur'an dengan pedoman dialek Quraisy",
+                    "C. Mengganti seluruh gubernur di wilayah Armenia dan Azerbaijan",
+                    "D. Membentuk angkatan laut untuk menjaga perbatasan Armenia"
+                ],
+                steps: [
+                    {
+                        title: "Langkah 1: Pahami Masalah yang Dihadapi",
+                        text: "Masalah yang dilaporkan Huzaifah bin Yaman adalah <strong>perbedaan dialek (lafal) bacaan Al-Qur'an</strong> yang memicu saling menyalahkan di wilayah baru."
+                    },
+                    {
+                        title: "Langkah 2: Ingat Kebijakan Khalifah Utsman",
+                        text: "Untuk menyatukan bacaan umat Islam, Utsman membentuk panitia yang diketuai Zaid bin Tsabit untuk menyalin ulang mushaf berdasarkan <strong>dialek Quraisy</strong> (bahasa turunnya Al-Qur'an) dan mengirimkannya ke berbagai pusat kota Islam."
+                    },
+                    {
+                        title: "Langkah 3: Kesimpulan Jawaban",
+                        text: "Jawaban yang paling tepat dan sesuai sejarah adalah <strong>B. Membentuk panitia standarisasi penulisan Al-Qur'an dengan pedoman dialek Quraisy</strong>."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                topic: "Khalifah Ali bin Abi Thalib",
+                question: "Pada masa Khalifah Ali bin Abi Thalib, wilayah Islam telah meluas hingga ke India dan Persia. Banyak masyarakat non-Arab kesulitan membaca teks Al-Qur'an karena huruf hijaiyah saat itu belum memiliki tanda baca. Solusi cerdas yang dilakukan Khalifah Ali adalah...",
+                options: [
+                    "A. Memerintahkan Abu Aswad Ad-Du'ali mengembangkan pokok-pokok Ilmu Nahwu",
+                    "B. Menerjemahkan seluruh Al-Qur'an ke dalam bahasa Persia dan India",
+                    "C. Mewajibkan seluruh rakyat menggunakan bahasa Yunani di kantor negara",
+                    "D. Mengumpulkan lembaran Al-Qur'an yang disimpan oleh Hafsah binti Umar"
+                ],
+                steps: [
+                    {
+                        title: "Langkah 1: Analisis Konteks Masalah",
+                        text: "Masalahnya adalah <strong>kesalahan bacaan Al-Qur'an dan Hadis oleh penduduk non-Arab</strong> karena tulisan Arab belum memiliki tanda baca (fathah, kasrah, dhammah)."
+                    },
+                    {
+                        title: "Langkah 2: Hubungkan dengan Prestasi Bidang Ilmu",
+                        text: "Khalifah Ali bin Abi Thalib memiliki kecerdasan ilmu bahasa yang tinggi. Beliau menugaskan ulama bahasa <strong>Abu Aswad Ad-Du'ali</strong> untuk merumuskan kaidah tata bahasa Arab yang dikenal sebagai <strong>Ilmu Nahwu</strong>."
+                    },
+                    {
+                        title: "Langkah 3: Kesimpulan Jawaban",
+                        text: "Maka jawaban yang paling tepat adalah <strong>A. Memerintahkan Abu Aswad Ad-Du'ali mengembangkan pokok-pokok Ilmu Nahwu</strong>."
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. BANK SOAL (35 SOAL LENGKAP + PEMBAHASAN)
+        // ==========================================
+        const QUESTION_BANK = [
+            // --- Soal 1-20 dari Uji Kompetensi PDF + 15 Soal Pengayaan Materi PDF ---
+            {
+                id: 1,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Setelah terpilih sebagai khalifah, terjadi permasalahan yang harus Abu Bakar As-Sidiq selesaikan terkait kondisi umat Islam, yaitu banyaknya umat Islam yang murtad. Strategi khalifah Abu Bakar As-Sidiq dalam menghadapi permasalahan tersebut adalah...",
+                options: [
+                    "Mengirim pasukan untuk menumpas pemberontakan dan mempertahankan keutuhan Islam",
+                    "Mengabaikan mereka agar situasi tidak semakin memanas",
+                    "Mengirim utusan untuk berdakwah tanpa mengerahkan pasukan",
+                    "Mengadakan perundingan damai dengan kelompok pemberontak tanpa syarat"
+                ],
+                correctIndex: 0,
+                explanation: "Menghadapi gerakan riddah (murtad) dan pembangkang zakat yang mengancam persatuan umat, Khalifah Abu Bakar bersikap tegas dengan mengirimkan pasukan (setelah pendekatan persuasif ditolak) untuk menumpas pemberontakan dan menjaga keutuhan Islam."
+            },
+            {
+                id: 2,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Selama menjadi khalifah, Abu Bakar As-Sidiq memiliki prestasi yang sangat berpengaruh terhadap kelangsungan dakwah Islam. Prestasi beliau yang masih dapat kita rasakan sampai saat ini adalah...",
+                options: [
+                    "Mengumpulkan dan membukukan wahyu Al-Qur'an",
+                    "Menghentikan ekspansi Islam ke luar Jazirah Arab",
+                    "Mengubah tata cara ibadah yang telah diajarkan oleh Rasulullah saw.",
+                    "Menerapkan sistem pajak yang lebih tinggi pada masyarakat"
+                ],
+                correctIndex: 0,
+                explanation: "Atas usul Umar bin Khattab setelah banyaknya penghafal Al-Qur'an gugur dalam Perang Yamamah, Abu Bakar menugaskan Zaid bin Tsabit untuk mengumpulkan ayat-ayat Al-Qur'an yang tersebar menjadi satu naskah mushaf yang terjaga hingga kini."
+            },
+            {
+                id: 3,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Salah satu tantangan besar yang dihadapi oleh khalifah Abu Bakar As-Sidiq saat awal pemerintahannya adalah munculnya orang-orang yang mengaku sebagai nabi. Kebijakan yang beliau ambil untuk menghadapi para nabi palsu tersebut adalah...",
+                options: [
+                    "Memerangi mereka karena dianggap mengancam akidah Islam",
+                    "Mengeluarkan fatwa untuk tidak mengakui mereka saja",
+                    "Menyerahkan keputusan sepenuhnya kepada kepala suku",
+                    "Mengajak mereka berdiskusi dan membiarkan ajarannya berkembang"
+                ],
+                correctIndex: 0,
+                explanation: "Kemunculan nabi palsu seperti Musailamah Al-Kadzab dan Tulaihah sangat membahayakan kemurnian akidah Islam, sehingga Abu Bakar mengirimkan panglima perang (seperti Khalid bin Walid) untuk memerangi mereka."
+            },
+            {
+                id: 4,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Pada masa khalifah Abu Bakar As-Sidiq, perluasan wilayah dakwah Islam dilakukan dengan mengirimkan panglima perang ke berbagai daerah. Keputusan khalifah Abu Bakar As-Sidiq untuk tetap mengirimkan pasukan ke wilayah Syam saat kondisi Madinah tidak stabil menunjukkan...",
+                options: [
+                    "Kepemimpinan yang berpegang teguh pada janji dan rencana Rasulullah saw.",
+                    "Kegagalan dalam membaca situasi politik saat itu",
+                    "Ketidaktegasan dalam mengambil keputusan strategis",
+                    "Keinginan untuk menaklukkan wilayah baru tanpa perhitungan"
+                ],
+                correctIndex: 0,
+                explanation: "Pengiriman pasukan ke wilayah Syam di bawah pimpinan Usamah bin Zaid merupakan amanah yang telah dipersiapkan Rasulullah saw. sebelum wafat, sehingga Abu Bakar tetap melaksanakannya sebagai bentuk ketaatan pada perintah Nabi."
+            },
+            {
+                id: 5,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Salah satu karakter kepemimpinan khalifah Abu Bakar As-Sidiq yang dapat dijadikan teladan bagi pemimpin masa kini adalah...",
+                options: [
+                    "Tegas dalam menegakkan hukum tetapi tetap lembut dalam bersikap",
+                    "Memerintah dengan sistem monarki absolut",
+                    "Menyimpan kekayaan negara untuk keluarganya sendiri",
+                    "Mengandalkan kekuatan militer tanpa mempertimbangkan diplomasi"
+                ],
+                correctIndex: 0,
+                explanation: "Abu Bakar dikenal memiliki kepribadian yang lembut, rendah hati (low profile), dan mengutamakan cara persuasif, namun sangat tegas apabila menyangkut kebenaran agama dan keutuhan negara."
+            },
+            {
+                id: 6,
+                topic: "Umar bin Khattab",
+                question: "Khalifah Umar bin Khattab dikenal sebagai pemimpin yang tegas dan adil. Salah satu cara yang beliau lakukan untuk memastikan keadilan kepada rakyatnya adalah...",
+                options: [
+                    "Berkeliling sendiri ke masyarakat untuk melihat kondisi mereka secara langsung",
+                    "Memprioritaskan kepentingan suku Quraisy dalam pemerintahan",
+                    "Menyusun hukum Islam yang berbeda dari ajaran Rasulullah saw.",
+                    "Mengandalkan laporan dari para gubernur tanpa verifikasi langsung"
+                ],
+                correctIndex: 0,
+                explanation: "Umar bin Khattab terkenal sering melakukan patroli (blusukan) di malam hari ke rumah-rumah penduduk untuk memastikan tidak ada rakyatnya yang kelaparan atau terzalimi."
+            },
+            {
+                id: 7,
+                topic: "Umar bin Khattab",
+                question: "Prestasi paling menonjol pada masa kepemimpinan Umar bin Khattab adalah perluasan dakwah Islam secara besar-besaran (Futuhat al-Islamiyah). Salah satu keberhasilan dalam perluasan wilayah Islam tersebut adalah...",
+                options: [
+                    "Menaklukkan Persia dan sebagian besar wilayah Romawi Timur",
+                    "Memusatkan ekspansi hanya di sekitar Jazirah Arab",
+                    "Menutup akses ke Makkah dan Madinah untuk non-Muslim",
+                    "Melakukan perjanjian damai dengan Persia tanpa dakwah"
+                ],
+                correctIndex: 0,
+                explanation: "Pada masa Khalifah Umar bin Khattab, Islam berhasil menaklukkan dua kekuatan adidaya dunia saat itu, yaitu Kekaisaran Persia (Qadisiyah, Mada'in) dan sebagian besar wilayah Romawi Timur/Bizantium (Suriah, Palestina, Mesir)."
+            },
+            {
+                id: 8,
+                topic: "Umar bin Khattab",
+                question: "Meskipun terjadi perbedaan pendapat tentang penetapan kalender hijriyah, Khalifah Umar bin Khattab menetapkan permulaan tahun hijriyah dihitung sejak...",
+                options: [
+                    "Permulaan peristiwa Rasulullah saw. hijrah dari Makkah ke Madinah",
+                    "Rasulullah saw. wafat di kota Madinah",
+                    "Kelahiran Rasulullah saw. di kota Makkah",
+                    "Rasulullah saw. pertama kali menerima wahyu di Gua Hira"
+                ],
+                correctIndex: 0,
+                explanation: "Umar bin Khattab menetapkan peristiwa hijrah Nabi Muhammad saw. sebagai awal tahun Hijriyah karena hijrah menjadi tonggak kebangkitan dan kemenangan dakwah Islam."
+            },
+            {
+                id: 9,
+                topic: "Umar bin Khattab",
+                question: "Salah satu prinsip kepemimpinan Khalifah Umar bin Khattab adalah transparansi dan kejujuran dalam pengelolaan negara. Hal yang dilakukan beliau untuk mencegah korupsi pejabat adalah...",
+                options: [
+                    "Mewajibkan pejabat melaporkan harta kekayaan sebelum dan setelah menjabat",
+                    "Menggunakan dana negara tanpa pertanggungjawaban",
+                    "Mengandalkan pajak tinggi untuk menutupi pengeluaran pribadi",
+                    "Menyimpan seluruh kekayaan negara untuk kepentingan keluarga"
+                ],
+                correctIndex: 0,
+                explanation: "Umar bin Khattab mencatat harta kekayaan setiap calon gubernur/pejabat sebelum menjabat dan memeriksanya kembali setelah menjabat untuk memastikan tidak ada penyalahgunaan jabatan."
+            },
+            {
+                id: 10,
+                topic: "Umar bin Khattab",
+                question: "Khalifah Umar bin Khattab mengatur sistem pemerintahan dengan membagi wilayah Islam menjadi delapan provinsi. Pembagian wilayah tersebut bertujuan untuk...",
+                options: [
+                    "Memudahkan pengelolaan dan pelayanan pemerintahan di wilayah Islam yang semakin luas",
+                    "Mengurangi peran sahabat dalam kepemimpinan",
+                    "Mengurangi pengaruh suku Quraisy dalam pemerintahan",
+                    "Menghilangkan sistem kekhalifahan dan menggantinya dengan monarki"
+                ],
+                correctIndex: 0,
+                explanation: "Karena wilayah Islam sudah membentang dari Persia hingga Afrika Utara, pembagian menjadi 8 provinsi (Makkah, Madinah, Syiria, Jazirah, Basrah, Kufah, Palestina, Mesir) bertujuan mempermudah administrasi dan pengawasan."
+            },
+            {
+                id: 11,
+                topic: "Utsman bin Affan",
+                question: "Kegiatan kodifikasi Al-Qur'an sudah dimulai sejak masa Khalifah Abu Bakar As-Sidiq, kemudian dilanjutkan oleh Khalifah Utsman bin Affan yang dikenal dengan kebijakan standarisasi Al-Qur'an (Mushaf Utsmani). Dampak utama dari kebijakan tersebut adalah...",
+                options: [
+                    "Meminimalisir perselisihan dan perbedaan bacaan Al-Qur'an di berbagai wilayah",
+                    "Menghapus Al-Qur'an dari daerah-daerah tertentu",
+                    "Mengubah isi Al-Qur'an agar lebih pendek",
+                    "Membatasi jumlah orang yang diperbolehkan membaca Al-Qur'an"
+                ],
+                correctIndex: 0,
+                explanation: "Standarisasi Mushaf Utsmani berpedoman pada dialek Quraisy berhasil menyatukan bacaan kaum Muslimin di seluruh penjuru dunia sehingga terhindar dari perpecahan akibat perbedaan lafal."
+            },
+            {
+                id: 12,
+                topic: "Utsman bin Affan",
+                question: "Khalifah Utsman bin Affan dikenal dengan sifat dermawan dan peduli terhadap kesejahteraan rakyat. Teladan yang dapat diterapkan oleh pemimpin masa kini dalam bidang ekonomi dari kepemimpinan Utsman bin Affan adalah...",
+                options: [
+                    "Seorang pemimpin usaha berbagi keuntungan melalui bantuan sosial, beasiswa, dan kesejahteraan masyarakat",
+                    "Pengusaha mengutamakan keuntungan tanpa peduli kesejahteraan karyawan",
+                    "Pemilik usaha hanya fokus memperbesar bisnis tanpa peduli lingkungan sekitar",
+                    "Keuntungan usaha digunakan sepenuhnya untuk kepentingan pribadi"
+                ],
+                correctIndex: 0,
+                explanation: "Utsman bin Affan bergelar Ghaniyyun Syakir karena kekayaannya digunakan untuk menolong sesama, seperti mewakafkan sumur Raumah dan membiayai perjuangan umat."
+            },
+            {
+                id: 13,
+                topic: "Utsman bin Affan",
+                question: "Khalifah Utsman bin Affan menghadapi berbagai fitnah dan kritik selama masa kepemimpinannya, tetapi beliau tetap sabar dan tidak membalas dengan kekerasan. Sikap yang dapat kita teladani dalam kehidupan sehari-hari adalah...",
+                options: [
+                    "Menghadapi kritik dengan kepala dingin dan menjadikannya motivasi untuk perbaikan diri",
+                    "Memusuhi teman yang memberikan saran atau kritik",
+                    "Menghindari kritik dengan tidak mau bergaul dengan orang lain",
+                    "Membalas kritik dengan emosi dan sikap agresif"
+                ],
+                correctIndex: 0,
+                explanation: "Karakter Utsman yang santun, sabar, dan sejuk mengajarkan kita untuk menghadapi perbedaan pendapat maupun kritik secara dewasa tanpa kekerasan."
+            },
+            {
+                id: 14,
+                topic: "Utsman bin Affan",
+                question: "Kebijakan Khalifah Utsman bin Affan dalam mengangkat beberapa gubernur dari kalangan kerabatnya sempat menimbulkan kritik. Alasan utama Utsman memilih mereka pada saat itu adalah...",
+                options: [
+                    "Mengutamakan loyalitas, kepercayaan, dan kemudahan koordinasi dalam menjalankan pemerintahan",
+                    "Ingin membangun kerajaan turun-temurun",
+                    "Tidak ada sahabat lain yang pandai membaca dan menulis",
+                    "Menghapuskan peran dewan musyawarah"
+                ],
+                correctIndex: 0,
+                explanation: "Utsman mengangkat orang-orang yang dikenalnya dekat dengan harapan mereka loyal dan mudah diajak bekerja sama demi kelancaran pemerintahan, meskipun sebagian oknum pejabat tersebut kemudian menyalahgunakan kepercayaan beliau."
+            },
+            {
+                id: 15,
+                topic: "Utsman bin Affan",
+                question: "Meskipun menghadapi banyak tantangan, Khalifah Utsman bin Affan tetap mempertahankan prinsip kejujuran dan integritasnya hingga akhir hayatnya. Cara menerapkan prinsip tersebut bagi pelajar atau pemimpin masa kini adalah...",
+                options: [
+                    "Bersikap jujur dan adil dalam setiap keputusan tanpa memihak",
+                    "Menyembunyikan kesalahan demi menjaga nama baik",
+                    "Mengutamakan keuntungan pribadi dibandingkan kepentingan bersama",
+                    "Menggunakan jabatan untuk kepentingan kelompok sendiri"
+                ],
+                correctIndex: 0,
+                explanation: "Integritas berarti kesesuaian antara ucapan, prinsip kebenaran, dan tindakan yang adil tanpa memihak."
+            },
+            {
+                id: 16,
+                topic: "Ali bin Abi Thalib",
+                question: "Khalifah Ali bin Abi Thalib dikenal sebagai pemimpin yang memiliki kecerdasan intelektual sekaligus spiritual. Dalam kepemimpinan masa kini, prinsip tersebut dapat diterapkan dengan cara...",
+                options: [
+                    "Menggabungkan kecerdasan ilmu pengetahuan dengan nilai moral dan spiritual dalam mengambil keputusan",
+                    "Menganggap kecerdasan spiritual tidak diperlukan di era modern",
+                    "Hanya fokus pada kepintaran otak tanpa memperhatikan akhlak",
+                    "Hanya mengandalkan kecanggihan teknologi tanpa mempertimbangkan etika"
+                ],
+                correctIndex: 0,
+                explanation: "Pemimpin teladan seperti Ali bin Abi Thalib memadukan keluasan ilmu (intelektual) dengan ketakwaan dan akhlak mulia (spiritual)."
+            },
+            {
+                id: 17,
+                topic: "Ali bin Abi Thalib",
+                question: "Salah satu prinsip kepemimpinan Khalifah Ali bin Abi Thalib adalah menegakkan keadilan tanpa memihak siapa pun. Jika hal tersebut diwujudkan dalam pemerintahan modern saat ini akan berdampak pada...",
+                options: [
+                    "Membangun kepercayaan masyarakat terhadap pemimpin dan terciptanya ketertiban",
+                    "Memudahkan pemimpin untuk bertindak sewenang-wenang",
+                    "Menghilangkan hak-hak warga negara kecil",
+                    "Membuat hukum hanya berlaku bagi rakyat biasa"
+                ],
+                correctIndex: 0,
+                explanation: "Keadilan yang ditegakkan tanpa pandang bulu akan menumbuhkan rasa aman dan kepercayaan tinggi dari masyarakat terhadap pemimpinnya."
+            },
+            {
+                id: 18,
+                topic: "Ali bin Abi Thalib",
+                question: "Khalifah Ali bin Abi Thalib merupakan pemimpin yang sederhana dan tidak tergoda oleh kemewahan duniawi. Keteladanan dalam kesederhanaan beliau terlihat dari...",
+                options: [
+                    "Pakaian dan gaya hidupnya yang sangat sederhana meskipun menjabat sebagai seorang khalifah",
+                    "Kegemarannya mengoleksi perhiasan dari berbagai negeri",
+                    "Istana megah yang dipenuhi harta rampasan perang",
+                    "Kebiasaannya membagi harta negara hanya untuk keluarganya"
+                ],
+                correctIndex: 0,
+                explanation: "Meskipun memegang kekuasaan tertinggi umat Islam, Ali bin Abi Thalib tetap hidup sangat sederhana, memakai pakaian bertambal, dan tidak mengambil fasilitas mewah dari negara."
+            },
+            {
+                id: 19,
+                topic: "Ali bin Abi Thalib",
+                question: "Keutamaan Khalifah Ali bin Abi Thalib dalam bidang keilmuan sangat tinggi, bahkan Rasulullah saw. bersabda, 'Aku adalah kota ilmu dan Ali adalah pintunya.' Pernyataan tersebut bermakna bahwa...",
+                options: [
+                    "Ali bin Abi Thalib memiliki kedalaman ilmu agama sehingga menjadi rujukan penting untuk memahami ajaran Islam",
+                    "Ilmu pengetahuan hanya boleh dipelajari oleh keluarga Ali saja",
+                    "Sahabat Nabi yang lain tidak memiliki ilmu sama sekali",
+                    "Umat Islam tidak perlu belajar dari sumber selain kota Kufah"
+                ],
+                correctIndex: 0,
+                explanation: "Julukan 'Babul Ilmi' (Pintu Ilmu) menunjukkan keluasan wawasan Ali bin Abi Thalib dalam bidang tafsir, fikih, peradilan, dan bahasa Arab karena dididik langsung oleh Nabi sejak kecil."
+            },
+            {
+                id: 20,
+                topic: "Ali bin Abi Thalib",
+                question: "Ketika menjabat sebagai khalifah, Ali bin Abi Thalib melakukan kebijakan mengganti sebagian gubernur yang ditunjuk pada masa sebelumnya. Kebijakan tersebut bertujuan untuk...",
+                options: [
+                    "Menempatkan pejabat yang lebih profesional, amanah, dan adil dalam pemerintahan",
+                    "Memusatkan seluruh kekuasaan di tangan khalifah tanpa gubernur",
+                    "Menghapuskan pembagian provinsi yang dibuat Khalifah Umar",
+                    "Menghindari tugas pengawasan keuangan negara"
+                ],
+                correctIndex: 0,
+                explanation: "Khalifah Ali mengganti pejabat yang kurang amanah dan tidak menyetorkan pajak dengan figur yang berintegritas (seperti Sahl bin Hanif dan Utsman bin Hanif) demi terciptanya pemerintahan yang bersih."
+            },
+            // --- 15 Soal Tambahan dari Isi Materi Buku ---
+            {
+                id: 21,
+                topic: "Sejarah Khulafaurrasyidin",
+                question: "Secara bahasa, kata 'Khulafaurrasyidin' terdiri dari dua kata yaitu Khulafa dan Ar-Rasyidin. Arti yang tepat dari istilah Khulafaurrasyidin adalah...",
+                options: [
+                    "Para pemimpin pengganti Rasulullah saw. yang mendapat petunjuk",
+                    "Para raja keturunan Quraisy yang berkuasa di Madinah",
+                    "Para panglima perang penakluk wilayah Persia dan Romawi",
+                    "Para penulis wahyu yang menyertai hijrah ke Habasyah"
+                ],
+                correctIndex: 0,
+                explanation: "'Khulafa' adalah bentuk jamak dari khalifah (pengganti), sedangkan 'Ar-Rasyidin' berarti orang-orang yang mendapat petunjuk dari Allah Swt."
+            },
+            {
+                id: 22,
+                topic: "Sejarah Khulafaurrasyidin",
+                question: "Wahyu terakhir yang diturunkan kepada Nabi Muhammad saw. saat melaksanakan Haji Wada' di Padang Arafah dan menandai sempurnanya syariat Islam adalah...",
+                options: [
+                    "QS. Al-Maidah [5]: 3",
+                    "QS. Al-Alaq [96]: 1–5",
+                    "QS. Al-Muddatstsir [74]: 1–7",
+                    "QS. An-Nasr [110]: 1–3"
+                ],
+                correctIndex: 0,
+                explanation: "QS. Al-Maidah ayat 3 ('Pada hari ini telah Aku sempurnakan agamamu untukmu...') turun saat Rasulullah saw. wukuf di Padang Arafah pada Haji Wada'."
+            },
+            {
+                id: 23,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Gelar 'As-Sidiq' diberikan kepada Abu Bakar karena sikap keteladanannya yang luar biasa, yaitu...",
+                options: [
+                    "Orang pertama yang langsung mempercayai dan membenarkan peristiwa Isra' Mi'raj Nabi Muhammad saw.",
+                    "Orang yang paling berani menantang kaum kafir Quraisy secara terang-terangan",
+                    "Sahabat yang menikahi dua putri Rasulullah saw.",
+                    "Panglima perang yang berhasil menaklukkan benteng Babilonia di Mesir"
+                ],
+                correctIndex: 0,
+                explanation: "Ketika banyak penduduk Makkah meragukan peristiwa Isra' Mi'raj, Abu Bakar langsung mempercayainya tanpa ragu sedikit pun sehingga digelari As-Sidiq (yang sangat membenarkan)."
+            },
+            {
+                id: 24,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Perang terbesar pada masa Khalifah Abu Bakar As-Sidiq dalam menumpas nabi palsu Musailamah Al-Kadzab yang memiliki 40.000 pasukan dikenal dengan sebutan...",
+                options: [
+                    "Perang Yamamah",
+                    "Perang Yarmuk",
+                    "Perang Qadisiyah",
+                    "Perang Badar Kubra"
+                ],
+                correctIndex: 0,
+                explanation: "Perang melawan Musailamah Al-Kadzab dan Bani Hanifah terjadi di wilayah Yamamah, sehingga dikenal sebagai Perang Yamamah."
+            },
+            {
+                id: 25,
+                topic: "Abu Bakar As-Sidiq",
+                question: "Saat tentara Islam memasuki wilayah baru pada masa Khalifah Abu Bakar As-Sidiq, terdapat tiga pegangan utama yang ditawarkan kepada penduduk setempat secara persuasif, yaitu...",
+                options: [
+                    "Masuk Islam (dilindungi jiwa dan hartanya), membayar jizyah jika tetap pada agamanya, atau diperangi jika menentang",
+                    "Dipaksa masuk Islam, diusir dari negerinya, atau disita seluruh hartanya",
+                    "Membayar pajak tinggi, menyerahkan senjata, atau menjadi budak",
+                    "Mengganti bahasa daerah dengan bahasa Arab secara paksa"
+                ],
+                correctIndex: 0,
+                explanation: "Islam menjunjung tinggi toleransi dan perdamaian: penduduk diberi pilihan memeluk Islam atau tetap pada agamanya dengan membayar jizyah (pajak perlindungan ringan) agar jiwa dan hartanya dilindungi."
+            },
+            {
+                id: 26,
+                topic: "Umar bin Khattab",
+                question: "Khalifah Umar bin Khattab mendapat julukan 'Al-Faruq' yang memiliki arti...",
+                options: [
+                    "Pembeda yang tegas antara perkara yang hak (benar) dan yang batil (salah)",
+                    "Pemilik dua cahaya karena menikahi dua putri Nabi",
+                    "Orang kaya yang selalu bersyukur kepada Allah Swt.",
+                    "Pedang Allah yang terhunus di medan pertempuran"
+                ],
+                correctIndex: 0,
+                explanation: "Al-Faruq berarti pembeda antara kebenaran dan kebatilan, sesuai dengan ketegasan Umar bin Khattab dalam membela kebenaran Islam."
+            },
+            {
+                id: 27,
+                topic: "Umar bin Khattab",
+                question: "Lembaga keuangan negara yang dibentuk oleh Khalifah Umar bin Khattab untuk mengatur pemasukan, pengeluaran, gaji pegawai, serta santunan rakyat adalah...",
+                options: [
+                    "Baitul Mal",
+                    "Dewan Syura",
+                    "Mushaf al-Imam",
+                    "Darul Arqam"
+                ],
+                correctIndex: 0,
+                explanation: "Baitul Mal dibentuk oleh Khalifah Umar bin Khattab untuk mengelola kas negara secara tertib, menggaji tentara dan pegawai, serta memberikan santunan kesejahteraan rakyat."
+            },
+            {
+                id: 28,
+                topic: "Umar bin Khattab",
+                question: "Menjelang wafatnya, Khalifah Umar bin Khattab membentuk tim formatur (Dewan Pemilihan Khalifah) yang beranggotakan 6 sahabat utama. Siapakah sahabat yang ditunjuk sebagai ketua tim formatur tersebut?",
+                options: [
+                    "Abdurrahman bin Auf",
+                    "Sa'ad bin Abi Waqqash",
+                    "Thalhah bin Ubaidillah",
+                    "Zubair bin Awwam"
+                ],
+                correctIndex: 0,
+                explanation: "Abdurrahman bin Auf ditunjuk sebagai ketua tim formatur beranggotakan 6 sahabat (Utsman, Ali, Thalhah, Zubair, Abdurrahman bin Auf, dan Sa'ad bin Abi Waqqash)."
+            },
+            {
+                id: 29,
+                topic: "Utsman bin Affan",
+                question: "Khalifah Utsman bin Affan mendapat gelar 'Dzun Nurain' (Pemilik Dua Cahaya) karena...",
+                options: [
+                    "Menikahi dua putri Nabi Muhammad saw., yaitu Ruqayyah dan Ummu Kultsum",
+                    "Menghafal Al-Qur'an dan ribuan hadis Nabi sekaligus",
+                    "Berhasil menaklukkan dua kekaisaran besar yaitu Persia dan Romawi",
+                    "Memimpin umat Islam selama dua periode berturut-turut"
+                ],
+                correctIndex: 0,
+                explanation: "Utsman menikahi putri Nabi bernama Ruqayyah. Setelah Ruqayyah wafat, Rasulullah saw. menikahkan Utsman dengan putrinya yang lain, Ummu Kultsum."
+            },
+            {
+                id: 30,
+                topic: "Utsman bin Affan",
+                question: "Pembentukan Angkatan Laut Islam pertama kali dilakukan pada masa Khalifah Utsman bin Affan atas usulan dari Gubernur Suriah yang bernama...",
+                options: [
+                    "Muawiyah bin Abu Sufyan",
+                    "Amr bin Ash",
+                    "Khalid bin Walid",
+                    "Abu Ubaidah bin Jarrah"
+                ],
+                correctIndex: 0,
+                explanation: "Muawiyah bin Abu Sufyan selaku Gubernur Suriah mengusulkan pembentukan angkatan laut kepada Khalifah Utsman untuk mengamankan wilayah laut seperti Siprus dan Afrika Utara."
+            },
+            {
+                id: 31,
+                topic: "Utsman bin Affan",
+                question: "Naskah salinan Al-Qur'an hasil standarisasi panitia Zaid bin Tsabit yang disimpan di Madinah sebagai pedoman utama disebut...",
+                options: [
+                    "Mushaf al-Imam (Mushaf Utsmani)",
+                    "Suhuf Hafsah",
+                    "Kitab Al-Kharaj",
+                    "Piagam Madinah"
+                ],
+                correctIndex: 0,
+                explanation: "Mushaf induk yang disimpan di Madinah disebut Mushaf al-Imam atau Mushaf Utsmani, sedangkan salinan lainnya dikirim ke Makkah, Suriah, Basrah, dan Kufah."
+            },
+            {
+                id: 32,
+                topic: "Ali bin Abi Thalib",
+                question: "Untuk mencegah kesalahan membaca Al-Qur'an dan Hadis oleh masyarakat non-Arab akibat belum adanya tanda baca harakat, Khalifah Ali bin Abi Thalib memerintahkan pengembangan Ilmu Nahwu kepada...",
+                options: [
+                    "Abu Aswad Ad-Du'ali",
+                    "Zaid bin Tsabit",
+                    "Abdullah bin Zubair",
+                    "Salman Al-Farisi"
+                ],
+                correctIndex: 0,
+                explanation: "Abu Aswad Ad-Du'ali ditugaskan oleh Khalifah Ali bin Abi Thalib untuk menyusun pokok-pokok Ilmu Nahwu (tata bahasa Arab) guna menjaga kemurnian bacaan Al-Qur'an."
+            },
+            {
+                id: 33,
+                topic: "Ali bin Abi Thalib",
+                question: "Kota yang dikembangkan oleh Khalifah Ali bin Abi Thalib sehingga tumbuh menjadi pusat kajian Ilmu Tafsir, Ilmu Hadis, dan Ilmu Nahwu adalah...",
+                options: [
+                    "Kota Kufah",
+                    "Kota Damaskus",
+                    "Kota Yerusalem",
+                    "Kota Fustat"
+                ],
+                correctIndex: 0,
+                explanation: "Khalifah Ali bin Abi Thalib memusatkan perhatian pada pembangunan Kota Kufah di Irak hingga menjadi pusat keilmuan Islam terkemuka."
+            },
+            {
+                id: 34,
+                topic: "Ali bin Abi Thalib",
+                question: "Gelar 'Saifullah' dan keberanian luar biasa ditunjukkan Ali bin Abi Thalib sejak masa Rasulullah saw., salah satunya ketika peristiwa hijrah Nabi ke Madinah dengan cara...",
+                options: [
+                    "Menggantikan tidur di tempat tidur Nabi Muhammad saw. demi mengelabui pemuda Quraisy",
+                    "Menemani Rasulullah saw. bersembunyi di dalam Gua Tsur selama tiga hari",
+                    "Menjadi penunjuk jalan melewati jalur pantai Laut Merah",
+                    "Menyediakan ratusan unta dan perbekalan untuk kaum Muhajirin"
+                ],
+                correctIndex: 0,
+                explanation: "Pada malam hijrah, Ali bin Abi Thalib berani mempertaruhkan nyawanya tidur di ranjang Nabi dengan memakai selimut Nabi untuk mengelabui kepungan kafir Quraisy."
+            },
+            {
+                id: 35,
+                topic: "Ibrah & Keteladanan",
+                question: "Pelajaran (ibrah) terpenting yang dapat diterapkan oleh siswa kelas 7 di sekolah dari semangat bermusyawarah para Khulafaurrasyidin adalah...",
+                options: [
+                    "Menghargai perbedaan pendapat teman saat diskusi kelompok dan menerima keputusan bersama dengan lapang dada",
+                    "Memaksakan pendapat pribadi agar selalu dipilih menjadi ketua kelas",
+                    "Menolak bekerja sama dengan teman yang berbeda pendapat",
+                    "Menghindari musyawarah karena dianggap membuang waktu"
+                ],
+                correctIndex: 0,
+                explanation: "Para Khulafaurrasyidin selalu mengutamakan musyawarah (seperti di Tsaqifah Bani Sa'idah dan Dewan Syura) untuk mencapai mufakat demi kebaikan bersama."
+            }
+        ];
+
+        // ==========================================
+        // 4. STATE & LOCALSTORAGE MANAGEMENT
+        // ==========================================
+        const STORAGE_KEY = 'ruang_belajar_ski_k7_v1';
+
+        let appState = {
+            studentName: 'Siswa Kelas 7',
+            completedMateri: [], // array of materi ids
+            quizHistory: [],     // array of { date, mode, total, correct, score }
+            wrongQuestionIds: [] // array of question IDs ever missed and not yet mastered
+        };
+
+        // Quiz Runtime State
+        let quizConfig = {
+            count: 10,
+            isRetryMode: false
+        };
+
+        let activeQuiz = {
+            questions: [],       // shuffled questions with shuffled options
+            currentIndex: 0,
+            userAnswers: [],     // index of selected option per question (null if unanswered)
+            startTime: null,
+            timerInterval: null,
+            elapsedSeconds: 0
+        };
+
+        // Load state from localStorage
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error("Gagal memuat progres:", e);
+            }
+            updateDashboardUI();
+        }
+
+        // Save state to localStorage
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Gagal menyimpan progres:", e);
+            }
+            updateDashboardUI();
+        }
+
+        // ==========================================
+        // 5. NAVIGATION & UI UPDATES
+        // ==========================================
+        let currentMateriId = 'bab1';
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update Desktop Nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+            const activeDesk = document.getElementById(`nav-${tabName}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+                activeDesk.classList.remove('text-slate-600', 'hover:text-slate-900');
+            }
+
+            // Update Mobile Nav styling
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-600');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMob = document.getElementById(`mob-${tabName}`);
+            if (activeMob) {
+                activeMob.classList.add('text-emerald-600');
+                activeMob.classList.remove('text-slate-500');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateDashboardUI() {
+            // Student Name
+            document.getElementById('header-student-name').textContent = appState.studentName;
+            document.getElementById('hero-student-name').textContent = appState.studentName;
+
+            // Materi Progress
+            const doneCount = appState.completedMateri.length;
+            const totalMateri = MATERI_DATA.length;
+            const pct = Math.round((doneCount / totalMateri) * 100);
+            document.getElementById('stat-materi-count').textContent = doneCount;
+            document.getElementById('stat-materi-bar').style.width = `${pct}%`;
+
+            // Quiz Stats
+            const history = appState.quizHistory;
+            document.getElementById('stat-quiz-count').textContent = history.length;
+
+            if (history.length > 0) {
+                const best = Math.max(...history.map(h => h.score));
+                const avg = Math.round(history.reduce((sum, h) => sum + h.score, 0) / history.length);
+                document.getElementById('stat-best-score').textContent = best;
+                document.getElementById('stat-best-label').textContent = best >= 80 ? 'Sangat Baik! Pertahankan' : 'Terus berlatih!';
+                document.getElementById('stat-avg-score').textContent = `Rata-rata nilai: ${avg}`;
+            } else {
+                document.getElementById('stat-best-score').textContent = '-';
+                document.getElementById('stat-best-label').textContent = 'Belum ada riwayat evaluasi';
+                document.getElementById('stat-avg-score').textContent = 'Rata-rata nilai: -';
+            }
+
+            // Wrong Questions Count
+            const wrongCount = appState.wrongQuestionIds.length;
+            document.getElementById('stat-wrong-count').textContent = wrongCount;
+            const btnHomeRetry = document.getElementById('btn-home-retry');
+            const btnSetupRetry = document.getElementById('btn-setup-retry-wrong');
+            const setupWrongBadge = document.getElementById('setup-wrong-badge');
+
+            if (wrongCount > 0) {
+                btnHomeRetry.disabled = false;
+                btnSetupRetry.classList.remove('hidden');
+                setupWrongBadge.textContent = wrongCount;
+            } else {
+                btnHomeRetry.disabled = true;
+                btnSetupRetry.classList.add('hidden');
+            }
+
+            // Render History List
+            const historyContainer = document.getElementById('history-list');
+            if (history.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="text-center py-8 text-slate-400 text-xs space-y-2">
+                        <i class="fa-regular fa-folder-open text-2xl"></i>
+                        <p>Belum ada riwayat evaluasi.<br>Yuk kerjakan latihan soal!</p>
+                    </div>
+                `;
+            } else {
+                historyContainer.innerHTML = history.slice().reverse().slice(0, 6).map(item => {
+                    const badgeColor = item.score >= 80 ? 'bg-emerald-100 text-emerald-800' : (item.score >= 60 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-slate-700">${item.mode} (${item.total} Soal)</p>
+                                <p class="text-[11px] text-slate-400">${item.date}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeColor}">${item.score}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Re-render Materi Nav if active
+            renderMateriNav();
+        }
+
+        // ==========================================
+        // 6. MATERI PEMBELAJARAN LOGIC
+        // ==========================================
+        function renderMateriNav() {
+            const navContainer = document.getElementById('materi-nav-list');
+            navContainer.innerHTML = MATERI_DATA.map(m => {
+                const isActive = m.id === currentMateriId;
+                const isDone = appState.completedMateri.includes(m.id);
+                return `
+                    <button onclick="selectMateri('${m.id}')" class="shrink-0 lg:w-full text-left px-3.5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 ${isActive ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'}">
+                        <span class="flex items-center gap-2.5 truncate">
+                            <i class="fa-solid ${m.icon} ${isActive ? 'text-amber-300' : 'text-emerald-600'}"></i>
+                            <span class="truncate">${m.shortTitle}</span>
+                        </span>
+                        ${isDone ? `<i class="fa-solid fa-circle-check ${isActive ? 'text-amber-300' : 'text-emerald-500'} shrink-0" title="Sudah dipelajari"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectMateri(id) {
+            currentMateriId = id;
+            renderMateriNav();
+            const materi = MATERI_DATA.find(m => m.id === id);
+            const index = MATERI_DATA.findIndex(m => m.id === id);
+            const isDone = appState.completedMateri.includes(id);
+
+            const prevMateri = index > 0 ? MATERI_DATA[index - 1] : null;
+            const nextMateri = index < MATERI_DATA.length - 1 ? MATERI_DATA[index + 1] : null;
+
+            const contentArea = document.getElementById('materi-content-area');
+            contentArea.innerHTML = `
+                <div class="fade-in space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Modul ${index + 1} dari ${MATERI_DATA.length}</span>
+                            ${isDone ? `<span class="text-xs font-bold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Selesai Dipelajari</span>` : ''}
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">${materi.title}</h2>
+                        <p class="text-sm text-slate-500 mt-1">${materi.subtitle}</p>
+                    </div>
+
+                    ${materi.content}
+
+                    <!-- Completion Toggle & Prev/Next -->
+                    <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button onclick="toggleMateriDone('${materi.id}')" class="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${isDone ? 'bg-slate-100 text-slate-700 hover:bg-slate-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md'}">
+                            <i class="fa-solid ${isDone ? 'fa-rotate-left' : 'fa-check'}"></i>
+                            <span>${isDone ? 'Batalkan Tanda Selesai' : 'Tandai Sudah Dipelajari'}</span>
+                        </button>
+
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                            ${prevMateri ? `<button onclick="selectMateri('${prevMateri.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700"><i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya</button>` : '<div></div>'}
+                            ${nextMateri ? `<button onclick="selectMateri('${nextMateri.id}')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">Selanjutnya <i class="fa-solid fa-arrow-right ml-1"></i></button>` : `<button onclick="switchTab('contoh')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Lanjut ke Contoh Soal <i class="fa-solid fa-arrow-right ml-1"></i></button>`}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleMateriDone(id) {
+            const idx = appState.completedMateri.indexOf(id);
+            if (idx === -1) {
+                appState.completedMateri.push(id);
+                showToast('Progres materi berhasil disimpan!');
+            } else {
+                appState.completedMateri.splice(idx, 1);
+                showToast('Status materi diperbarui.');
+            }
+            saveProgress();
+            selectMateri(id);
+        }
+
+        // ==========================================
+        // 7. CONTOH SOAL BERTAHAP LOGIC
+        // ==========================================
+        function renderContohSoal() {
+            const container = document.getElementById('contoh-soal-container');
+            container.innerHTML = CONTOH_SOAL_DATA.map((item, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Contoh Soal #${idx + 1} • ${item.topic}</span>
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">${item.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        ${item.options.map(opt => `<div class="p-1.5">${opt}</div>`).join('')}
+                    </div>
+
+                    <!-- Step-by-step interactive reveal -->
+                    <div class="space-y-2.5 pt-2">
+                        <p class="text-xs font-extrabold text-emerald-700 uppercase tracking-wider">Pembahasan Bertahap (Klik tiap langkah untuk membuka):</p>
+                        ${item.steps.map((step, sIdx) => `
+                            <div class="border border-slate-200 rounded-xl overflow-hidden">
+                                <button onclick="toggleStep(${item.id}, ${sIdx})" class="w-full px-4 py-3 bg-slate-50 hover:bg-emerald-50/60 text-left flex items-center justify-between text-xs sm:text-sm font-bold text-slate-800 transition">
+                                    <span class="flex items-center gap-2">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">${sIdx + 1}</span>
+                                        ${step.title}
+                                    </span>
+                                    <i id="step-icon-${item.id}-${sIdx}" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                                </button>
+                                <div id="step-body-${item.id}-${sIdx}" class="hidden px-4 py-3 bg-white text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                                    ${step.text}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleStep(qId, stepIdx) {
+            const body = document.getElementById(`step-body-${qId}-${stepIdx}`);
+            const icon = document.getElementById(`step-icon-${qId}-${stepIdx}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function revealAllSteps() {
+            CONTOH_SOAL_DATA.forEach(item => {
+                item.steps.forEach((_, sIdx) => {
+                    const body = document.getElementById(`step-body-${item.id}-${sIdx}`);
+                    const icon = document.getElementById(`step-icon-${item.id}-${sIdx}`);
+                    body.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                });
+            });
+            showToast('Semua langkah pembahasan ditampilkan.');
+        }
+
+        // ==========================================
+        // 8. QUIZ ENGINE (SHUFFLE, GRADE, RETRY WRONG)
+        // ==========================================
+        function selectQuestionCount(count) {
+            quizConfig.count = count;
+            [10, 20, 30].forEach(num => {
+                const btn = document.getElementById(`opt-count-${num}`);
+                if (num === count) {
+                    btn.className = "count-opt-btn p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-800 font-extrabold text-center transition";
+                } else {
+                    btn.className = "count-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-300 text-slate-700 font-extrabold text-center transition";
+                }
+            });
+        }
+
+        // Fisher-Yates Shuffle Algorithm
+        function shuffleArray(array) {
+            const arr = array.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Prepare question object with shuffled options while preserving correct answer reference
+        function prepareShuffledQuestion(rawQ) {
+            const mappedOptions = rawQ.options.map((text, idx) => ({
+                text: text,
+                isCorrect: idx === rawQ.correctIndex
+            }));
+            const shuffledOptions = shuffleArray(mappedOptions);
+            const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
+            return {
+                id: rawQ.id,
+                topic: rawQ.topic,
+                question: rawQ.question,
+                options: shuffledOptions.map(o => o.text),
+                correctIndex: newCorrectIndex,
+                explanation: rawQ.explanation
+            };
+        }
+
+        function startNewQuiz() {
+            quizConfig.isRetryMode = false;
+            const shuffledBank = shuffleArray(QUESTION_BANK);
+            const selectedRaw = shuffledBank.slice(0, quizConfig.count);
+            launchQuizSession(selectedRaw, "Evaluasi Mandiri");
+        }
+
+        function startWrongQuestionsQuiz() {
+            if (appState.wrongQuestionIds.length === 0) {
+                showToast("Hebat! Tidak ada soal salah yang tersimpan.");
+                return;
+            }
+            switchTab('evaluasi');
+            quizConfig.isRetryMode = true;
+            const wrongRaw = QUESTION_BANK.filter(q => appState.wrongQuestionIds.includes(q.id));
+            launchQuizSession(shuffleArray(wrongRaw), "Ulangi Soal Salah");
+        }
+
+        function retryCurrentSessionWrong() {
+            // Filter questions that were wrong in the just-finished session
+            const wrongRaw = [];
+            activeQuiz.questions.forEach((q, idx) => {
+                if (activeQuiz.userAnswers[idx] !== q.correctIndex) {
+                    const original = QUESTION_BANK.find(orig => orig.id === q.id);
+                    if (original) wrongRaw.push(original);
+                }
+            });
+            if (wrongRaw.length === 0) return;
+            quizConfig.isRetryMode = true;
+            launchQuizSession(shuffleArray(wrongRaw), "Ulangi Soal Salah");
+        }
+
+        function launchQuizSession(rawQuestionsList, modeLabel) {
+            activeQuiz.questions = rawQuestionsList.map(prepareShuffledQuestion);
+            activeQuiz.currentIndex = 0;
+            activeQuiz.userAnswers = new Array(activeQuiz.questions.length).fill(null);
+            activeQuiz.elapsedSeconds = 0;
+
+            // Clear old timer
+            if (activeQuiz.timerInterval) clearInterval(activeQuiz.timerInterval);
+            activeQuiz.timerInterval = setInterval(() => {
+                activeQuiz.elapsedSeconds++;
+                document.getElementById('quiz-timer').textContent = formatTime(activeQuiz.elapsedSeconds);
+            }, 1000);
+
+            document.getElementById('quiz-mode-badge').textContent = modeLabel;
+            document.getElementById('quiz-total-num').textContent = activeQuiz.questions.length;
+            document.getElementById('quiz-timer').textContent = "00:00";
+
+            // Switch Views
+            document.getElementById('quiz-setup-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.add('hidden');
+            document.getElementById('quiz-active-view').classList.remove('hidden');
+
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const idx = activeQuiz.currentIndex;
+            const total = activeQuiz.questions.length;
+            const q = activeQuiz.questions[idx];
+            const selectedOpt = activeQuiz.userAnswers[idx];
+
+            document.getElementById('quiz-current-num').textContent = idx + 1;
+            document.getElementById('quiz-topic-tag').textContent = q.topic;
+            document.getElementById('quiz-question-text').textContent = `${idx + 1}. ${q.question}`;
+
+            // Progress bar
+            const answeredCount = activeQuiz.userAnswers.filter(a => a !== null).length;
+            const pct = Math.round(((idx + 1) / total) * 100);
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            // Render Options A, B, C, D
+            const letters = ['A', 'B', 'C', 'D'];
+            const optContainer = document.getElementById('quiz-options-list');
+            optContainer.innerHTML = q.options.map((optText, oIdx) => {
+                const isSelected = selectedOpt === oIdx;
+                return `
+                    <button type="button" onclick="selectAnswer(${oIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${isSelected ? 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm' : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50 text-slate-700'}">
+                        <span class="w-8 h-8 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                            ${letters[oIdx]}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium pt-1 leading-snug">${optText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Prev / Next buttons
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === total - 1) {
+                nextBtn.innerHTML = `Selesai & Lihat Nilai <i class="fa-solid fa-check"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm flex items-center gap-2 shadow-sm";
+                nextBtn.onclick = confirmFinishQuiz;
+            } else {
+                nextBtn.innerHTML = `Selanjutnya <i class="fa-solid fa-arrow-right"></i>`;
+                nextBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2";
+                nextBtn.onclick = nextQuestion;
+            }
+
+            // Render Navigator Grid
+            const navGrid = document.getElementById('quiz-nav-grid');
+            navGrid.innerHTML = activeQuiz.questions.map((_, qIdx) => {
+                const isCurr = qIdx === idx;
+                const isAns = activeQuiz.userAnswers[qIdx] !== null;
+                let cls = "w-9 h-9 rounded-xl text-xs font-bold border transition ";
+                if (isCurr) {
+                    cls += "border-emerald-600 bg-emerald-600 text-white ring-2 ring-emerald-200";
+                } else if (isAns) {
+                    cls += "border-emerald-200 bg-emerald-50 text-emerald-800";
+                } else {
+                    cls += "border-slate-200 bg-white text-slate-500 hover:bg-slate-50";
+                }
+                return `<button onclick="jumpToQuestion(${qIdx})" class="${cls}">${qIdx + 1}</button>`;
+            }).join('');
+        }
+
+        function selectAnswer(optIdx) {
+            activeQuiz.userAnswers[activeQuiz.currentIndex] = optIdx;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (activeQuiz.currentIndex > 0) {
+                activeQuiz.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (activeQuiz.currentIndex < activeQuiz.questions.length - 1) {
+                activeQuiz.currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function jumpToQuestion(qIdx) {
+            activeQuiz.currentIndex = qIdx;
+            renderCurrentQuestion();
+        }
+
+        function confirmFinishQuiz() {
+            const unanswered = activeQuiz.userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `Masih ada <strong>${unanswered} soal</strong> yang belum kamu jawab. Apakah kamu yakin ingin menyelesaikan evaluasi sekarang?`
+                : `Semua soal sudah terjawab! Siap melihat nilai dan pembahasan lengkap?`;
+
+            openModal(
+                "Selesaikan Evaluasi?",
+                `<p>${msg}</p>`,
+                `
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Kembali Cek Soal</button>
+                    <button onclick="closeModal(); finishAndGradeQuiz();" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Ya, Hitung Nilai</button>
+                `
+            );
+        }
+
+        function finishAndGradeQuiz() {
+            if (activeQuiz.timerInterval) clearInterval(activeQuiz.timerInterval);
+
+            const total = activeQuiz.questions.length;
+            let correctCount = 0;
+            let sessionWrongIds = [];
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const userAns = activeQuiz.userAnswers[idx];
+                if (userAns === q.correctIndex) {
+                    correctCount++;
+                    // Remove from persistent wrongQuestionIds if answered correctly now
+                    appState.wrongQuestionIds = appState.wrongQuestionIds.filter(id => id !== q.id);
+                } else {
+                    sessionWrongIds.push(q.id);
+                    // Add to persistent wrongQuestionIds if not already there
+                    if (!appState.wrongQuestionIds.includes(q.id)) {
+                        appState.wrongQuestionIds.push(q.id);
+                    }
+                }
+            });
+
+            const wrongCount = total - correctCount;
+            const score = Math.round((correctCount / total) * 100);
+
+            // Save to history
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            appState.quizHistory.push({
+                date: dateStr,
+                mode: quizConfig.isRetryMode ? 'Ulangi Salah' : 'Evaluasi',
+                total: total,
+                correct: correctCount,
+                score: score
+            });
+
+            saveProgress();
+
+            // Populate Result UI
+            document.getElementById('result-score-value').textContent = score;
+            document.getElementById('result-correct-count').textContent = correctCount;
+            document.getElementById('result-wrong-count').textContent = wrongCount;
+            document.getElementById('result-time-taken').textContent = formatTime(activeQuiz.elapsedSeconds);
+
+            // Predicate & Feedback
+            const badge = document.getElementById('result-predicate-badge');
+            const feedback = document.getElementById('result-feedback-text');
+            if (score >= 90) {
+                badge.textContent = "Mumtaz (Istimewa)";
+                badge.className = "inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider";
+                feedback.textContent = "MasyaAllah! Penguasaan materimu sangat luar biasa. Pertahankan semangat belajarmu!";
+            } else if (score >= 75) {
+                badge.textContent = "Jayyid Jiddan (Sangat Baik)";
+                badge.className = "inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider";
+                feedback.textContent = "Alhamdulillah, hasilmu sudah baik! Pelajari kembali pembahasan soal yang masih keliru.";
+            } else if (score >= 60) {
+                badge.textContent = "Jayyid (Cukup Baik)";
+                badge.className = "inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider";
+                feedback.textContent = "Cukup baik, namun masih perlu memperdalam beberapa materi Khulafaurrasyidin.";
+            } else {
+                badge.textContent = "Perlu Penguatan Materi";
+                badge.className = "inline-block px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold uppercase tracking-wider";
+                feedback.textContent = "Jangan menyerah! Baca kembali ringkasan materi lalu gunakan fitur 'Ulangi Soal yang Salah'.";
+            }
+
+            // Retry Wrong Button on Result Page
+            const btnRetry = document.getElementById('btn-result-retry-wrong');
+            if (wrongCount > 0) {
+                btnRetry.classList.remove('hidden');
+                document.getElementById('result-retry-count').textContent = wrongCount;
+            } else {
+                btnRetry.classList.add('hidden');
+            }
+
+            // Show Result View
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            filterReview('all');
+        }
+
+        function filterReview(mode) {
+            const btnAll = document.getElementById('rev-filter-all');
+            const btnWrong = document.getElementById('rev-filter-wrong');
+            if (mode === 'all') {
+                btnAll.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-white";
+                btnWrong.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700";
+            } else {
+                btnWrong.className = "px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white";
+                btnAll.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700";
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const container = document.getElementById('review-list-container');
+            let html = '';
+
+            activeQuiz.questions.forEach((q, idx) => {
+                const userAns = activeQuiz.userAnswers[idx];
+                const isCorrect = userAns === q.correctIndex;
+
+                if (mode === 'wrong' && isCorrect) return;
+
+                html += `
+                    <div class="bg-white rounded-2xl border-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} p-5 sm:p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-500">Nomor ${idx + 1} • ${q.topic}</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                                ${isCorrect ? 'Jawaban Benar' : (userAns === null ? 'Tidak Dijawab' : 'Jawaban Salah')}
+                            </span>
+                        </div>
+
+                        <p class="font-bold text-slate-800 text-sm sm:text-base">${q.question}</p>
+
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            ${q.options.map((opt, oIdx) => {
+                                let style = "border-slate-100 bg-slate-50 text-slate-600";
+                                let icon = "";
+                                if (oIdx === q.correctIndex) {
+                                    style = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                                    icon = `<i class="fa-solid fa-check text-emerald-600 ml-auto"></i>`;
+                                } else if (oIdx === userAns && !isCorrect) {
+                                    style = "border-rose-400 bg-rose-50 text-rose-900 font-semibold";
+                                    icon = `<i class="fa-solid fa-xmark text-rose-600 ml-auto"></i>`;
+                                }
+                                return `
+                                    <div class="p-3 rounded-xl border ${style} flex items-center gap-2.5">
+                                        <span class="font-extrabold">${letters[oIdx]}.</span>
+                                        <span>${opt}</span>
+                                        ${icon}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-amber-900 block mb-1"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Pembahasan:</strong>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (html === '') {
+                html = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Alhamdulillah, tidak ada jawaban yang salah pada sesi ini!</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function resetQuizToSetup() {
+            if (activeQuiz.timerInterval) clearInterval(activeQuiz.timerInterval);
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.add('hidden');
+            document.getElementById('quiz-setup-view').classList.remove('hidden');
+            updateDashboardUI();
+        }
+
+        // ==========================================
+        // 9. MODALS, HELPERS & INITIALIZATION
+        // ==========================================
+        function openModal(title, bodyHtml, footerHtml) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            document.getElementById('modal-footer').innerHTML = footerHtml;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function openNameModal() {
+            openModal(
+                "Ubah Nama Siswa",
+                `
+                    <p class="mb-3">Masukkan nama lengkap atau nama panggilanmu agar progres belajarmu tersimpan rapi di perangkat ini:</p>
+                    <input type="text" id="input-student-name" value="${appState.studentName}" maxlength="30" placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-600 text-slate-800 font-semibold">
+                `,
+                `
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Batal</button>
+                    <button onclick="saveStudentName()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Simpan Nama</button>
+                `
+            );
+            setTimeout(() => document.getElementById('input-student-name')?.focus(), 100);
+        }
+
+        function saveStudentName() {
+            const val = document.getElementById('input-student-name').value.trim();
+            if (val) {
+                appState.studentName = val;
+                saveProgress();
+                showToast("Nama siswa diperbarui!");
+            }
+            closeModal();
+        }
+
+        function confirmResetProgress() {
+            openModal(
+                "Reset Semua Progres?",
+                `<p>Semua riwayat nilai, status materi yang sudah dibaca, dan daftar soal salah akan dihapus dari perangkat ini. Lanjutkan?</p>`,
+                `
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">Batal</button>
+                    <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Ya, Hapus Progres</button>
+                `
+            );
+        }
+
+        function executeResetProgress() {
+            appState.completedMateri = [];
+            appState.quizHistory = [];
+            appState.wrongQuestionIds = [];
+            saveProgress();
+            selectMateri(currentMateriId);
+            closeModal();
+            showToast("Progres belajar telah direset.");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2800);
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            loadProgress();
+            selectMateri('bab1');
+            renderContohSoal();
+            switchTab('beranda');
+        };
+    </script>
+</body>
+</html>
